@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: realtime-redis
+    ports: ["6379:6379"]
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: realtime-demo
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    ports: ["3000:3000"]
+    depends_on: [redis]
